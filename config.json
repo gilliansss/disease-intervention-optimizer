@@ -1,0 +1,221 @@
+{ 
+    "parameter":{
+        "disease" :"Progression ",
+        "cohort_size" : 100000,
+        "time_horizon":10,
+        "discount_rate" : 0.03,
+        "initial_distribution":{
+            "S1_Stage 1 Hypertension":1.0,
+            "S2_Stage 2 Hypertension_Uncomplicated Hypertension ICD10":0,
+            "S3_Stroke":0,
+            "S4_Myocardial Infarction (MI)":0,
+            "S5_Post-Stroke":0,
+            "S6_Post-MI":0,
+            "S7_Death":0
+            }
+
+    },
+    "states": [
+        "S1_Stage 1 Hypertension",
+        "S2_Stage 2 Hypertension_Uncomplicated Hypertension ICD10",
+        "S3_Stroke",
+        "S4_Myocardial Infarction (MI)",
+        "S5_Post-Stroke",
+        "S6_Post-MI",
+        "S7_Death"],
+    "raw_clinical_input": {
+        "S1_S2":{
+            "mean": 0.2408,
+            "ci_lower": 0.2172,
+            "ci_upper": 0.2552,
+            "distribution":"beta"
+        },
+        "S1_S3":{
+            "rate_per_1000":2.9,
+            "ci_lower":2.6,
+            "ci_upper":3.2,
+            "distribution":"gamma"
+        },
+        "S1_S4":{
+            "rate_per_1000":1.3,
+            "ci_lower":1.1,
+            "ci_upper":1.5,
+            "distribution":"gamma"
+        },
+        "S1_S7":{
+            "rate_per_1000":4.1,
+            "ci_lower":3.7,
+            "ci_upper":4.5,
+            "distribution":"gamma"
+        },
+        "S2_S3":{
+            "rate_per_1000":8.1,
+            "ci_lower":7.7,
+            "ci_upper":8.5,
+            "distribution":"gamma"
+        },
+        "S2_S4":{
+            "rate_per_1000":2.3,
+            "ci_lower":2.1,
+            "ci_upper":2.5,
+            "distribution":"gamma"
+        },
+        "S2_S7":{
+            "rate_per_1000":8.9,
+            "ci_lower":8.2,
+            "ci_upper":9.1,
+            "distribution":"gamma"
+        },
+        "S3_S5":{
+            "rate_per_1000":1000,
+            "distribution":"fixed"
+        },
+        "S4_S6":{
+            "rate_per_1000":1000,
+            "distribution":"fixed"
+        },
+        "S5_S3":{
+            "rate_per_1000":31.1,
+            "ci_lower":22.5,
+            "ci_upper":42.9,
+            "distribution":"gamma"
+        },
+        "S6_S3":{
+            "rate_per_1000":0.02,
+            "ci_lower":0.01,
+            "ci_upper":0.08,
+            "distribution":"gamma"
+        },
+        "S5_S4":{
+            "rate_per_1000":0.03,
+            "ci_lower":0.01,
+            "ci_upper":0.1,
+            "distribution":"gamma"
+        },
+        "S6_S4":{
+            "rate_per_1000":36.4,
+            "ci_lower":23.7,
+            "ci_upper":55.8,
+            "distribution":"gamma"
+        },
+        "S5_S7":{
+            "rate_per_1000":0.3,
+            "ci_lower":0.2,
+            "ci_upper":0.5,
+            "distribution":"gamma"
+        },
+        "S6_S7":{
+            "rate_per_1000":0.2,
+            "ci_lower":0.1,
+            "ci_upper":0.3,
+            "distribution":"gamma"
+        }
+        },
+    "health_utility_score":{
+        "S1_Stage 1 Hypertension": {
+            "mean": 0.90,
+            "ci_lower":0.79,
+            "ci_upper": 0.95,
+            "distribution": "beta"
+        },
+        "S2_Stage 2 Hypertension_Uncomplicated Hypertension ICD10":{
+            "mean": 0.90,
+            "ci_lower":0.79,
+            "ci_upper": 0.95,
+            "distribution": "beta"
+        },
+        "S3_Stroke":{
+            "mean": 0.63,
+            "ci_lower":0.26,
+            "ci_upper": 0.88,
+            "distribution": "beta"
+        },
+        "S4_Myocardial Infarction (MI)":{
+            "mean": 0.76,
+            "ci_lower":0.50,
+            "ci_upper": 0.89,
+            "distribution": "beta"
+        },
+        "S5_Post-Stroke":{
+            "mean": 0.65,
+            "ci_lower":0.46,
+            "ci_upper": 0.82,
+            "distribution": "beta"
+        },
+        "S6_Post-MI":{
+            "mean": 0.88,
+            "ci_lower":0.67,
+            "ci_upper": 0.94,
+            "distribution": "beta"
+        },
+        "S7_Death":{
+            "mean": 0,
+            "distribution": "fixed"
+        }
+    },
+    "cost_annual_USD":{
+        "S1_Stage 1 Hypertension": {
+        "screening_management": {
+            "mean": 28.71,
+            "ci_lower": 21.53,
+            "ci_upper": 35.89,
+            "distribution": "gamma"
+        },
+        "drug_cost": {
+            "mean": 88.92,
+            "ci_lower": 66.69,
+            "ci_upper": 111.15,
+            "distribution": "gamma"
+        }},
+        "S2_Stage 2 Hypertension_Uncomplicated Hypertension ICD10": {
+        "screening_management": {
+            "mean": 28.71,
+            "ci_lower": 21.53,
+            "ci_upper": 35.89,
+            "distribution": "gamma"
+        },
+        "drug_cost": {
+            "mean": 88.92,
+            "ci_lower": 66.69,
+            "ci_upper": 111.15,
+            "distribution": "gamma"
+        }},
+        "S3_Stroke":{
+            "mean": 3249.55,
+            "ci_lower":2437.16,
+            "ci_upper": 4061.94,
+            "distribution": "gamma"
+        },
+        "S4_Myocardial Infarction (MI)":{
+            "mean": 4710.83,
+            "ci_lower":3533.12,
+            "ci_upper": 5888.54,
+            "distribution": "gamma"
+        },
+        "S5_Post-Stroke":{
+            "mean": 1525.64,
+            "ci_lower":1144.23,
+            "ci_upper": 1907.05,
+            "distribution": "gamma"
+        },
+        "S6_Post-MI":{
+            "mean": 428.26,
+            "ci_lower":321.195,
+            "ci_upper": 535.325,
+            "distribution": "gamma"
+        },
+        "S7_Death":{
+            "mean": 0,
+            "distribution": "fixed"
+        }
+
+    },
+    "source":{
+        "Paper Title":"Cost-effectiveness of drug treatment for young and middle-aged stage 1 hypertensive patients with high risk",
+        "doi":"10.7189/jogh.13.04147",
+        "citation": "Zhou et.al, 2023",
+        "url":"https://pmc.ncbi.nlm.nih.gov/articles/PMC10668205/#T1"
+    }
+
+}
+

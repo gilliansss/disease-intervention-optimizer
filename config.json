@@ -67,11 +67,11 @@
             "distribution":"gamma"
         },
         "S3_S5":{
-            "rate_per_1000":1000,
+            "mean":1,
             "distribution":"fixed"
         },
         "S4_S6":{
-            "rate_per_1000":1000,
+            "mean":1,
             "distribution":"fixed"
         },
         "S5_S3":{
@@ -155,17 +155,17 @@
     },
     "cost_annual_USD":{
         "S1_Stage 1 Hypertension": {
-        "screening_management": {
-            "mean": 28.71,
-            "ci_lower": 21.53,
-            "ci_upper": 35.89,
-            "distribution": "gamma"
-        },
-        "drug_cost": {
-            "mean": 88.92,
-            "ci_lower": 66.69,
-            "ci_upper": 111.15,
-            "distribution": "gamma"
+            "screening_management": {
+                "mean": 28.71,
+                "ci_lower": 21.53,
+                "ci_upper": 35.89,
+                "distribution": "gamma"
+            },
+            "drug_cost": {
+                "mean": 88.92,
+                "ci_lower": 66.69,
+                "ci_upper": 111.15,
+                "distribution": "gamma"
         }},
         "S2_Stage 2 Hypertension_Uncomplicated Hypertension ICD10": {
         "screening_management": {
@@ -210,6 +210,25 @@
         }
 
     },
+    "intervention":{
+    "intervention_step":"S1_S2",
+    "state":"S1_Stage 1 Hypertension",
+    "reduced_rate": {
+        "mean": 0.109,
+        "ci_upper":0.124,
+        "ci_lower":0.106,
+        "distribution": "beta"
+        },
+    "cost_change":  {
+        "mean": 30.31,
+        "ci_lower":24.53,
+        "ci_upper": 42.89,
+        "type":"addition",
+        "distribution": "gamma"
+        }
+    }
+    
+    ,
     "source":{
         "Paper Title":"Cost-effectiveness of drug treatment for young and middle-aged stage 1 hypertensive patients with high risk",
         "doi":"10.7189/jogh.13.04147",
